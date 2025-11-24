@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Freddy App</title>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Manifest for PWA -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Theme color for mobile browsers -->
+  <meta name="theme-color" content="#1da1f2">
+
+  <!-- Service worker registration -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>🎩 Freddy App</h1>
+    <button id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+  </header>
+
+  <main>
+    <!-- Account Section -->
+    <section class="account">
+      <h2>Create Account / Login</h2>
+      <input type="text" id="accountUsername" placeholder="Enter a username"/>
+      <input type="text" id="avatarUrl" placeholder="Avatar image URL (optional)"/>
+      <input type="text" id="bioInput" placeholder="Short bio (optional)"/>
+      <button onclick="createAccount()">Create Account</button>
+      <button onclick="login()">Login</button>
+      <p id="accountStatus"></p>
+    </section>
+
+    <!-- Composer (hidden until login) -->
+    <section class="composer hidden">
+      <textarea id="postInput" maxlength="280" placeholder="What's happening?"></textarea>
+      <p id="charCount">0/280</p>
+      <button onclick="addPost()">Tweet</button>
+    </section>
+
+    <!-- Timeline -->
+    <section class="feed" id="timeline">
+      <h3>Timeline</h3>
+      <div id="posts"></div>
+    </section>
+
+    <!-- Profile Page -->
+    <section class="profile-page hidden" id="profilePage">
+      <button onclick="closeProfile()">⬅ Back to Timeline</button>
+      <div id="profileHeader"></div>
+      <div id="profilePosts"></div>
+    </section>
+
+    <!-- Trending -->
+    <aside class="trending">
+      <h3>Trending</h3>
+      <ul id="trendingList"></ul>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Made with ❤️ in VS Code</p>
+  </footer>
+
+  <!-- Script -->
+  <script src="app.js"></script>
+</body>
+</html>
